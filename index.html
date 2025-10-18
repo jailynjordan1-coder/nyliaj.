@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NYLIAJ - Official Music Website">
+    <title>NYLIAJ - Official Music Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #000000 0%, #8B0000 50%, #000000 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        nav:hover {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            position: relative;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('https://i.imgur.com/OV8quTp.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .cta-button {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            background: #DC143C;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s backwards;
+            font-weight: bold;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(220, 20, 60, 0.5);
+            background: #FF1744;
+        }
+
+        .section {
+            min-height: 100vh;
+            padding: 5rem 5%;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .section:nth-child(even) {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .section h2 {
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            align-items: center;
+            text-align: left;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 300px;
+            border-radius: 15px;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(220, 20, 60, 0.3);
+        }
+
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s;
+            font-size: 1.8rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: #DC143C;
+            transform: translateY(-5px);
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 500px;
+            margin: 2rem auto;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .contact-link:hover {
+            background: rgba(220, 20, 60, 0.3);
+            transform: translateX(10px);
+        }
+
+        .contact-link i {
+            font-size: 2rem;
+            color: #DC143C;
+        }
+
+        .contact-link span {
+            word-break: break-all;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .about-image {
+                margin: 0 auto;
+            }
+            .social-links {
+                justify-content: center !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">NYLIAJ</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#music">Music</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>NYLIAJ</h1>
+        <p>Experience the Sound</p>
+        <button class="cta-button" onclick="document.getElementById('music').scrollIntoView({behavior: 'smooth'})">
+            Listen Now
+        </button>
+    </section>
+
+    <section class="section" id="music">
+        <h2>Latest Tracks</h2>
+        <div style="max-width: 900px; margin: 0 auto;">
+            <iframe allow="autoplay *; encrypted-media *; fullscreen *; clipboard-write" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;border-radius:10px;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/us/artist/nyliaj/1760953804"></iframe>
+        </div>
+    </section>
+
+    <section class="section" id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/OV8quTp.jpeg" alt="NYLIAJ Photo 1">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/k7DfLPi.jpeg" alt="NYLIAJ Photo 2">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/BUiLbJV.jpeg" alt="NYLIAJ Photo 3">
+            </div>
+            <div class="gallery-item">
+                <img src="https://i.imgur.com/GSN5KIG.jpeg" alt="NYLIAJ Photo 4">
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <h2>About</h2>
+        <div class="about-content">
+            <img src="https://i.imgur.com/k7DfLPi.jpeg" alt="NYLIAJ" class="about-image">
+            <div class="about-text">
+                <p>
+                    NYLIAJ is an artist who turns inner conflict into sound. Blending raw lyricism with smooth, layered production, NYLIAJ moves between vulnerability and defiance — the tough rapper versus the cool observer, the broken soul versus the survivor. Their music isn't just heard; it's felt.
+                </p>
+                <div class="social-links" style="justify-content: flex-start; margin-top: 2rem;">
+                    <a href="https://www.instagram.com/nyliaj._?utm_source=ig_web_button_share_sheet&igsh=MWk5NjhjcGZ1MWtoaw==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/NYLIAJ777" target="_blank" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+                    <a href="https://www.youtube.com/channel/UC4rf8lYvG166iqcRXauMC4w" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+                <div class="social-links" style="justify-content: flex-start; margin-top: 2rem;">
+                    <a href="https://open.spotify.com/artist/4q10Xef22OVjbPulCjVpEK?si=inJ52OSCT2OELa4Q4wRRkw" target="_blank" title="Spotify"><i class="fab fa-spotify"></i></a>
+                    <a href="https://music.apple.com/us/artist/nyliaj/1760953804" target="_blank" title="Apple Music"><i class="fab fa-apple"></i></a>
+                    <a href="https://music.youtube.com/channel/UCQaXQDMyMxA8cSDLET30_NQ?si=b9wXYcNZ5QSUoTS2" target="_blank" title="YouTube Music"><i class="fas fa-music"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <h2>Get In Touch</h2>
+        <div class="about-content" style="display: block; text-align: center;">
+            <p style="font-size: 1.3rem; margin-bottom: 2rem;">
+                For bookings, collaborations, or inquiries, reach out via email or Instagram.
+            </p>
+            <div class="contact-methods">
+                <a href="mailto:nyliajmusic@gmail.com" class="contact-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>nyliajmusic@gmail.com</span>
+                </a>
+                <a href="https://www.instagram.com/nyliaj._?utm_source=ig_web_button_share_sheet&igsh=MWk5NjhjcGZ1MWtoaw==" target="_blank" class="contact-link">
+                    <i class="fab fa-instagram"></i>
+                    <span>@nyliaj._</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Nav background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(0, 0, 0, 0.7)';
+            } else {
+                nav.style.background = 'rgba(0, 0, 0, 0.3)';
+            }
+        });
+    </script>
+</body>
+</html>
